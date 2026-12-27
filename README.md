@@ -114,6 +114,8 @@ Models are **not** bundled inside the APK. When you tap **Download** or **Get** 
 
 ## Architecture
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/brechq/voicely?utm_source=readme&utm_medium=badge)
+
 ```mermaid
 graph TD
     App[":app · Screens, Navigation, ViewModels"]

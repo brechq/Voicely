@@ -4,7 +4,7 @@
 
 <h1>Voicely</h1>
 
-<p><strong>On-device offline voice-to-text for Android with an integrated Obsidian voice keyboard.</strong></p>
+<p><strong>On-device offline voice-to-text for Android.</strong></p>
 
 <p>
   <a href="https://github.com/brechq/Voicely/releases/latest">

@@ -77,4 +77,4 @@ Flat hairline hierarchy across all UI surfaces. Elevation shadows appear **only*
 
 ## Quick Reference
 - **FigCraft File**: `voicely-app-design.figcraft`
-- **Exported Assets**: `assets/icons/voicely-icon-512.png`, `assets/icons/voicely-icon.svg`, `design/references/voicely-interface-overview.png`, `assets/images/dev-pfp.jpg`
+- **Exported Assets**: `assets/icons/voicely-icon-512.png`, `assets/icons/voicely-icon.svg`, `design/references/voicely-overview.png`, `assets/images/dev-pfp.jpg`

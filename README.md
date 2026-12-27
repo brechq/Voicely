@@ -4,7 +4,7 @@
 
 <h1>Voicely</h1>
 
-<p><strong>On-device offline voice-to-text for Android powered by whisper.cpp.</strong></p>
+<p><strong>On-device offline voice-to-text for Android.</strong></p>
 
 <p>
   <a href="https://voicely-six.vercel.app">
@@ -43,7 +43,7 @@
 ## Interface
 
 <div align="center">
-  <img src="design/references/voicely-interface-overview.png" alt="Voicely Interface Overview — Live Dictation, Model Setup, Local Models, and Developer screens" width="100%" />
+  <img src="design/references/voicely-overview.png" alt="Voicely Interface Overview — Live Dictation, Model Setup, Local Models, and Developer screens" width="100%" />
 </div>
 
 <br />

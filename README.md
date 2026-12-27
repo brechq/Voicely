@@ -7,6 +7,9 @@
 <p><strong>On-device offline voice-to-text for Android.</strong></p>
 
 <p>
+  <a href="https://voicely-six.vercel.app">
+    <img src="https://img.shields.io/badge/demo-live%20on%20Vercel-141211?style=flat-square&labelColor=57534E" alt="Live Demo on Vercel" />
+  </a>
   <a href="https://github.com/brechq/Voicely/releases/latest">
     <img src="https://img.shields.io/github/v/release/brechq/Voicely?style=flat-square&label=release&color=141211&labelColor=57534E" alt="Latest Release" />
   </a>
@@ -24,6 +27,7 @@
 </p>
 
 <p>
+  <a href="https://voicely-six.vercel.app">Live Demo</a> &nbsp;·&nbsp;
   <a href="#interface">Interface</a> &nbsp;·&nbsp;
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#models">Models</a> &nbsp;·&nbsp;

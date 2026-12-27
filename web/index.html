@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voicely — Offline Voice-to-Text &amp; Voice Keyboard for Android</title>
+  <meta name="description" content="On-device offline Whisper voice-to-text and Obsidian system voice keyboard for Android 8.0+. Open source under Apache-2.0." />
+  <meta name="theme-color" content="#141211" />
+  <meta property="og:title" content="Voicely — Offline Voice-to-Text for Android" />
+  <meta property="og:description" content="Try the interactive app demo and download Voicely v1.0.1 on GitHub." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./assets/voicely-icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/voicely-icon-512.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top">
+        <img src="./assets/voicely-icon-512.png" alt="Voicely icon" width="28" height="28" />
+        <span>Voicely</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#models">Models</a>
+        <a href="#overview">Screens</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="https://github.com/brechq/Voicely" target="_blank" rel="noopener">
+        Download on GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero + Interactive Android App Demo -->
+    <section id="top" class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <div class="hero__meta">
+            <span class="hero__dot" aria-hidden="true"></span>
+            <span>v1.0.1 · Apache-2.0 · Android 8.0+</span>
+          </div>
+          <h1>Offline voice-to-text for Android</h1>
+          <p class="hero__sub">
+            Voicely runs quantized Whisper models directly on your phone and ships with an Obsidian system voice keyboard. No account, no cloud transcription, and no telemetry.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/brechq/Voicely" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12c0-5.52-4.48-10-10-10z" />
+              </svg>
+              Download on GitHub
+            </a>
+            <a class="btn btn--secondary" href="#demo">
+              Try interactive demo
+            </a>
+          </div>
+          <div class="spec-row" aria-label="Release specifications">
+            <div class="spec-item">
+              <span class="spec-item__label">APK Size</span>
+              <span class="spec-item__value">18.0 MB</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-item__label">Languages</span>
+              <span class="spec-item__value">99 + Auto</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-item__label">Runtime</span>
+              <span class="spec-item__value">whisper.cpp</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Android Demo -->
+        <div id="demo" class="demo-column">
+          <div class="demo-controls" role="group" aria-label="Jump to demo screen">
+            <button class="demo-pill" type="button" data-open-screen="record" aria-pressed="true">Live Dictation</button>
+            <button class="demo-pill" type="button" data-open-screen="ime" aria-pressed="false">Voice Keyboard</button>
+            <button class="demo-pill" type="button" data-open-screen="setup" aria-pressed="false">Model Setup</button>
+            <button class="demo-pill" type="button" data-open-screen="models" aria-pressed="false">Local Models</button>
+            <button class="demo-pill" type="button" data-open-screen="notes" aria-pressed="false">Notes</button>
+            <button class="demo-pill" type="button" data-open-screen="about" aria-pressed="false">About</button>
+          </div>
+
+          <div class="demo-mode-row">
+            <span class="demo-badge">Interactive browser demo</span>
+            <label class="mic-toggle" title="Use your browser microphone for live waveform and Web Speech preview when supported">
+              <input type="checkbox" id="liveMicToggle" />
+              <span>Use live mic</span>
+            </label>
+          </div>
+
+          <div class="phone" role="region" aria-label="Interactive Voicely Android app simulator">
+            <div class="phone-statusbar" id="phoneStatusBar">
+              <span>9:41</span>
+              <span class="phone-cutout" aria-hidden="true"></span>
+              <span class="mono" style="font-size:10px;color:#57534E;" id="phoneActiveModelStatus">Small</span>
+            </div>
+
+            <!-- Screen 1: Live Dictation (Record) -->
+            <div class="phone-screen is-active" data-screen="record">
+              <div class="phone-topbar">
+                <div class="phone-brand">
+                  <img src="./assets/voicely-icon-512.png" alt="Voicely logo" width="24" height="24" />
+                  <span>Voicely</span>
+                </div>
+              </div>
+              <div class="phone-body">
+                <div class="p-card transcript-card">
+                  <div class="status-row">
+                    <span class="status-indicator" id="recordStatus">READY</span>
+                    <span id="recordLangEngine">EN · On-device</span>
+                  </div>
+                  <div class="transcript-scroll" id="transcriptScroll">
+                    <p class="transcript-committed" id="committedText" hidden></p>
+                    <p class="transcript-partial" id="partialText" hidden></p>
+                    <p class="transcript-placeholder" id="transcriptPlaceholder">
+                      Tap the red microphone button below to dictate, or import an audio file.
+                    </p>
+                  </div>
+                  <div class="transcript-actions">
+                    <button class="p-btn p-btn--grow" type="button" id="copyTranscriptBtn" disabled>Copy</button>
+                    <button class="p-btn p-btn--icon" type="button" id="saveNoteBtn" disabled aria-label="Save Note" title="Save Note">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5V20l-7-4.5L5 20V5.5A1.5 1.5 0 0 1 6.5 4Z" />
+                      </svg>
+                    </button>
+                    <button class="p-btn" type="button" id="clearTranscriptBtn" disabled>Clear</button>
+                  </div>
+                </div>
+
+                <div class="p-card waveform-card">
+                  <div class="waveform" id="recordWaveform" aria-label="Live audio waveform"></div>
+                </div>
+
+                <div class="record-dock">
+                  <button class="dock-circle" type="button" id="importAudioBtn" aria-label="Import audio file" title="Import sample audio">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                    </svg>
+                  </button>
+                  <button class="record-orb" type="button" id="recordOrbBtn" aria-label="Start recording">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="3" width="6" height="12" rx="3" />
+                      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
+                    </svg>
+                  </button>
+                  <button class="dock-circle" type="button" id="langQuickBtn" aria-label="Select dictation language">EN</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 2: Voice Keyboard (IME) -->
+            <div class="phone-screen" data-screen="ime">
+              <div class="chat-header">
+                <span class="chat-avatar" aria-hidden="true">N</span>
+                <div>
+                  <div class="chat-title">Nadia · Engineering</div>
+                  <div class="chat-sub">Direct message</div>
+                </div>
+              </div>
+
+              <div class="chat-thread" id="chatThread">
+                <div class="bubble bubble--in">So at what time will you show up at tomorrow grand opening?</div>
+                <div class="bubble bubble--out">About that, I think I can't because I have a release to ship.</div>
+              </div>
+
+              <form class="composer" id="composerForm">
+                <input id="composerInput" type="text" placeholder="Dictate or tap Done…" value="Fine then." aria-label="Message composer" />
+                <button class="composer-send" type="submit" aria-label="Send message">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 20v-6l9-2-9-2V4l19 8-19 8Z" />
+                  </svg>
+                </button>
+              </form>
+
+              <div class="phone-ime">
+                <div class="ime-top">
+                  <button class="ime-chip" type="button" id="imeModelChip">Whisper Small</button>
+                  <button class="ime-chip mono" type="button" id="imePunctToggle">.,?!</button>
+                </div>
+
+                <div class="ime-punct-row" id="imePunctStrip" hidden>
+                  <button class="ime-key ime-key--sm" type="button" data-insert=",">,</button>
+                  <button class="ime-key ime-key--sm" type="button" data-insert=".">.</button>
+                  <button class="ime-key ime-key--sm" type="button" data-insert="?">?</button>
+                  <button class="ime-key ime-key--sm" type="button" data-insert="!">!</button>
+                  <button class="ime-key ime-key--sm" type="button" data-insert="'">'</button>
+                  <button class="ime-key ime-key--sm" type="button" data-insert='"'>"</button>
+                  <button class="ime-key ime-key--sm" type="button" data-insert="-">-</button>
+                  <button class="ime-key ime-key--sm" type="button" data-insert=":">:</button>
+                </div>
+
+                <div id="imeVoiceArea">
+                  <div class="ime-center">
+                    <span class="ime-status" id="imeStatus">TAP TO SPEAK</span>
+                    <div class="ime-wave-wrap">
+                      <div class="waveform is-dark" id="imeWaveform" aria-label="Voice keyboard waveform"></div>
+                    </div>
+                    <button class="record-orb record-orb--ime" type="button" id="imeOrbBtn" aria-label="Start voice keyboard dictation">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="3" width="6" height="12" rx="3" />
+                        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="ime-controls" style="margin-top:8px;">
+                    <button class="ime-key ime-key--fixed" type="button" id="imeToNumericBtn">123</button>
+                    <button class="ime-key ime-key--wide" type="button" data-insert=" ">Space</button>
+                    <button class="ime-key ime-key--fixed" type="button" id="imeDeleteBtn" aria-label="Delete">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 6H9.5l-6 6 6 6H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm-8.5 3.5 5 5m0-5-5 5" />
+                      </svg>
+                    </button>
+                    <button class="ime-key ime-key--done" type="button" id="imeDoneBtn">Done</button>
+                  </div>
+                </div>
+
+                <div class="ime-numeric" id="imeNumericArea" hidden>
+                  <div class="ime-num-row" style="grid-template-columns:repeat(10,1fr);" id="numRow1"></div>
+                  <div class="ime-num-row" style="grid-template-columns:repeat(9,1fr);" id="numRow2"></div>
+                  <div class="ime-num-row" style="grid-template-columns:repeat(8,1fr);" id="numRow3"></div>
+                  <div class="ime-controls">
+                    <button class="ime-key ime-key--mic" type="button" id="imeToVoiceBtn" aria-label="Back to voice keyboard">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="3" width="6" height="12" rx="3" />
+                        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
+                      </svg>
+                    </button>
+                    <button class="ime-key ime-key--wide" type="button" data-insert=" ">Space</button>
+                    <button class="ime-key ime-key--fixed" type="button" id="imeDeleteBtnNum" aria-label="Delete">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 6H9.5l-6 6 6 6H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm-8.5 3.5 5 5m0-5-5 5" />
+                      </svg>
+                    </button>
+                    <button class="ime-key ime-key--done" type="button" id="imeDoneBtnNum">Done</button>
+                  </div>
+                </div>
+
+                <div class="ime-footer">
+                  <button type="button" id="switchKeyboardBtn">Switch Keyboard</button>
+                  <span class="ime-handle" aria-hidden="true"></span>
+                  <span class="mono" id="imeLocaleLabel">EN</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen 3: Model Setup -->
+            <div class="phone-screen" data-screen="setup">
+              <div class="phone-body" style="padding-top:8px;">
+                <div>
+                  <h2 class="p-title">Model Setup</h2>
+                  <p class="p-sub">Matched to your phone and language</p>
+                </div>
+
+                <div class="p-card">
+                  <div class="p-row-between">
+                    <span class="p-eyebrow">Device benchmark</span>
+                    <button class="text-link-btn" type="button" id="rescanBtn">Re-scan</button>
+                  </div>
+                  <div class="metric-grid">
+                    <div class="metric-tile">
+                      <div class="metric-tile__label">RAM</div>
+                      <div class="metric-tile__value" id="benchRam">8 GB</div>
+                    </div>
+                    <div class="metric-tile">
+                      <div class="metric-tile__label">CPU</div>
+                      <div class="metric-tile__value" id="benchCpu">8 Cores</div>
+                    </div>
+                    <div class="metric-tile">
+                      <div class="metric-tile__label">SPEED</div>
+                      <div class="metric-tile__value" id="benchSpeed">High</div>
+                    </div>
+                  </div>
+                  <p class="p-sub" id="benchSummary">Measured once to suggest models that run smoothly on your phone.</p>
+                </div>
+
+                <div class="p-card" style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:15px;font-weight:600;">Spoken Language</div>
+                  <input class="p-input" type="search" id="setupLangSearch" placeholder="Search 99 languages" aria-label="Search 99 languages" />
+                  <div id="setupLangResults" hidden></div>
+
+                  <button class="auto-card is-selected" type="button" id="setupAutoBtn">
+                    <div>
+                      <div style="font-size:13px;font-weight:600;">Multilingual (Auto)</div>
+                      <div class="auto-card__sub">99 languages · Switch naturally</div>
+                    </div>
+                    <span id="setupAutoCheck" aria-hidden="true">✓</span>
+                  </button>
+
+                  <div class="chip-wrap" id="setupLangChips"></div>
+
+                  <div class="p-card p-card--tonal" style="padding:10px 12px;">
+                    <div style="font-size:12px;font-weight:600;">Not sure which to choose?</div>
+                    <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                      Keep Multilingual if you switch between languages. Each model downloads once and works offline afterward.
+                    </div>
+                  </div>
+                </div>
+
+                <button class="p-btn p-btn--obsidian" type="button" id="viewMatchedBtn">View 3 Matched Models</button>
+              </div>
+            </div>
+
+            <!-- Screen 4: Local Models -->
+            <div class="phone-screen" data-screen="models">
+              <div class="phone-body" style="padding-top:8px;">
+                <div class="p-row-between">
+                  <h2 class="p-title">Local Models</h2>
+                  <button class="demo-pill" type="button" id="modelsLangPill">Multilingual</button>
+                </div>
+
+                <div class="spec-strip">
+                  <span id="modelsSpecStrip">8 GB RAM · 8 Cores · 3 tiers matched</span>
+                  <button class="text-link-btn" type="button" id="modelsEditBtn">Edit</button>
+                </div>
+
+                <div class="p-card p-card--tonal" style="padding:12px;">
+                  <div style="font-size:12px;font-weight:600;">New here? How models work</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                    Pick Balanced to start, Light to save space, or Heavy for higher accuracy. Download once and switch anytime.
+                  </div>
+                </div>
+
+                <p class="p-eyebrow">Recommended for your phone</p>
+                <div id="recommendedModelsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+                <p class="p-eyebrow" style="margin-top:4px;">More variations</p>
+                <div class="p-card" id="variationModelsList" style="padding:12px 14px;"></div>
+              </div>
+            </div>
+
+            <!-- Screen 5: Notes -->
+            <div class="phone-screen" data-screen="notes">
+              <div class="phone-body" style="padding-top:8px;">
+                <h2 class="p-title">Notes</h2>
+                <input class="p-input" type="search" id="notesSearch" placeholder="Search saved notes" aria-label="Search saved notes" />
+                <div id="notesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+              </div>
+            </div>
+
+            <!-- Screen 6: About / Developer -->
+            <div class="phone-screen" data-screen="about">
+              <div class="phone-body" style="padding-top:8px;">
+                <h2 class="p-title">Developer</h2>
+                <div class="p-card dev-card">
+                  <img class="dev-avatar" src="./assets/dev-pfp.jpg" alt="Developer avatar for brechq" width="76" height="76" />
+                  <div style="font-size:17px;font-weight:600;">brechq</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px;">@brechq · Android Developer</div>
+                </div>
+                <div class="p-card" style="display:flex;flex-direction:column;gap:10px;">
+                  <p class="p-eyebrow">Support the developer</p>
+                  <p class="p-sub" style="font-size:12px;margin:0;">Voicely is free to use. Help fund new Android features and offline model support.</p>
+                  <a class="p-btn p-btn--obsidian" href="https://sociabuzz.com/brechq/tribe" target="_blank" rel="noopener" style="text-decoration:none;">
+                    Support on SociaBuzz
+                  </a>
+                </div>
+                <div class="p-card" style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="p-row-between">
+                    <p class="p-eyebrow">Open source</p>
+                    <span class="p-pill">Apache-2.0</span>
+                  </div>
+                  <p class="p-sub" style="font-size:12px;margin:0;">Inspect the code, report issues, or build from source on GitHub.</p>
+                  <a class="p-btn" href="https://github.com/brechq/Voicely" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--hairline);">
+                    View on GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Toast & Modal Inside Phone -->
+            <div class="phone-toast" id="phoneToast" role="status" aria-live="polite"></div>
+            <div class="phone-modal-backdrop" id="phoneModalBackdrop" hidden>
+              <div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
+                <div class="p-row-between">
+                  <strong id="phoneModalTitle" style="font-size:15px;">Dialog</strong>
+                  <button class="text-link-btn" type="button" id="phoneModalClose" aria-label="Close dialog">Close</button>
+                </div>
+                <div id="phoneModalBody"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Bar (4 tabs) -->
+            <nav class="phone-bottomnav" id="phoneBottomNav" aria-label="Demo app navigation">
+              <button class="phone-nav-btn is-active" type="button" data-tab="record">
+                <span class="phone-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="12" rx="3" />
+                    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
+                  </svg>
+                </span>
+                <span>Record</span>
+              </button>
+              <button class="phone-nav-btn" type="button" data-tab="notes">
+                <span class="phone-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M8 9h8M8 13h8M8 17h5" />
+                  </svg>
+                </span>
+                <span>Notes</span>
+              </button>
+              <button class="phone-nav-btn" type="button" data-tab="models">
+                <span class="phone-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5ZM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5" />
+                  </svg>
+                </span>
+                <span>Models</span>
+              </button>
+              <button class="phone-nav-btn" type="button" data-tab="about">
+                <span class="phone-nav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="7.5" r="3.5" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                  </svg>
+                </span>
+                <span>About</span>
+              </button>
+              <span class="phone-gesture" aria-hidden="true"></span>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="section__eyebrow">Capabilities</p>
+          <h2 class="section__title">Dictation and keyboard in one APK</h2>
+          <p class="section__lead">Built in Kotlin, Jetpack Compose, Room, and DataStore with a prebuilt whisper.cpp native runtime for arm64-v8a Android phones.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+              </svg>
+            </div>
+            <h3>System Voice Keyboard</h3>
+            <p>Implements Android InputMethodService with an Obsidian layout, punctuation strip, 123 numeric keypad, and automatic pause inside password fields.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+            </div>
+            <h3>Offline Audio Import</h3>
+            <p>Decodes WAV, MP3, M4A, AAC, OGG, and FLAC files locally through MediaExtractor and MediaCodec, resampled to 16 kHz mono WAV before inference.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M8 9h8M8 13h8M8 17h5" />
+              </svg>
+            </div>
+            <h3>Local Room Notes</h3>
+            <p>Stores transcripts with timestamps, language tags, and model metadata in SQLite via Room. Search, edit, copy, or delete with confirmation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Model Catalog & Privacy -->
+    <section id="models" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="section__eyebrow">Local Models</p>
+          <h2 class="section__title">Verified GGML weights from Hugging Face</h2>
+          <p class="section__lead">Models are never bundled in the APK. Download only the tier your phone needs into app-private storage.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Model</th>
+                  <th>Format</th>
+                  <th>Size</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tier-badge">Light</span></td>
+                  <td><strong>Whisper Base</strong></td>
+                  <td class="mono">GGML Q5_1</td>
+                  <td class="mono">59.7 MB</td>
+                  <td>Runnable</td>
+                </tr>
+                <tr>
+                  <td><span class="tier-badge is-selected">Balanced</span></td>
+                  <td><strong>Whisper Small</strong></td>
+                  <td class="mono">GGML Q5_1</td>
+                  <td class="mono">190.1 MB</td>
+                  <td>Recommended</td>
+                </tr>
+                <tr>
+                  <td><span class="tier-badge">Heavy</span></td>
+                  <td><strong>Large v3 Turbo</strong></td>
+                  <td class="mono">GGML Q5_0</td>
+                  <td class="mono">574.0 MB</td>
+                  <td>Runnable</td>
+                </tr>
+                <tr>
+                  <td class="mono">Var</td>
+                  <td>Whisper Tiny</td>
+                  <td class="mono">GGML Q5_1</td>
+                  <td class="mono">32.2 MB</td>
+                  <td>Runnable</td>
+                </tr>
+                <tr>
+                  <td class="mono">Var</td>
+                  <td>Whisper Medium</td>
+                  <td class="mono">GGML Q5_0</td>
+                  <td class="mono">539.2 MB</td>
+                  <td>Runnable</td>
+                </tr>
+                <tr>
+                  <td class="mono">Var</td>
+                  <td>SenseVoice Small</td>
+                  <td class="mono">ONNX Int8</td>
+                  <td class="mono">158 MB</td>
+                  <td>Unavailable</td>
+                </tr>
+                <tr>
+                  <td class="mono">Var</td>
+                  <td>Parakeet TDT 0.6B</td>
+                  <td class="mono">ONNX Int8</td>
+                  <td class="mono">640 MB</td>
+                  <td>Unavailable</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="privacy-card">
+            <p class="section__eyebrow">Offline &amp; Privacy</p>
+            <h3 style="margin:0;font-size:18px;font-weight:600;">Audio never leaves your device</h3>
+            <ul class="privacy-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <span>Zero accounts, zero cloud APIs, and zero telemetry</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <span><code>INTERNET</code> is used strictly for user-initiated model downloads</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <span><code>usesCleartextTraffic="false"</code> and <code>allowBackup="false"</code></span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <span>Dictation pauses automatically on password and PIN inputs</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <span>Requires <code>arm64-v8a</code> Android 8.0+ for native Whisper inference</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interface Overview Sheet -->
+    <section id="overview" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="section__eyebrow">Interface Overview</p>
+          <h2 class="section__title">Five core screens in one stone and obsidian system</h2>
+          <p class="section__lead">Designed with Inter, Cascadia Mono, flat 1px borders, and Signal Red scoped to active recording and navigation.</p>
+        </div>
+        <div class="overview-frame">
+          <img src="./assets/voicely-interface-overview.png" alt="Voicely overview showing Live Dictation, Voice Keyboard IME, Model Setup, Local Models, and Developer screens" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Band -->
+    <section id="download" class="section">
+      <div class="wrap">
+        <div class="download-band">
+          <div>
+            <p class="download-band__eyebrow">Open source · Apache-2.0</p>
+            <h2>Download Voicely from GitHub</h2>
+            <p>Latest build: v1.0.1 (18.0 MB APK, arm64-v8a). Inspect the Kotlin source code, review SHA-256 checksums, or build with Gradle.</p>
+          </div>
+          <div class="download-band__actions">
+            <a class="btn btn--light" href="https://github.com/brechq/Voicely" target="_blank" rel="noopener">
+              Download on GitHub
+            </a>
+            <a class="btn btn--ghost-dark" href="https://github.com/brechq/Voicely/releases/tag/v1.0.1" target="_blank" rel="noopener">
+              View v1.0.1 release
+            </a>
+          </div>
+        </div>
+
+        <div class="dev-strip">
+          <div class="dev-strip__profile">
+            <img src="./assets/dev-pfp.jpg" alt="brechq developer avatar" width="44" height="44" />
+            <div>
+              <div class="dev-strip__name">brechq</div>
+              <div class="dev-strip__handle">@brechq · Android Developer</div>
+            </div>
+          </div>
+          <a class="btn btn--secondary btn--sm" href="https://sociabuzz.com/brechq/tribe" target="_blank" rel="noopener">
+            Support on SociaBuzz
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>Voicely · Built by brechq · Apache-2.0</span>
+      <div class="footer-links">
+        <a href="https://github.com/brechq/Voicely" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/brechq/Voicely/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/brechq/Voicely/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+        <a href="https://sociabuzz.com/brechq/tribe" target="_blank" rel="noopener">SociaBuzz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voicely</string>
+    <string name="ime_service_label">Voicely Voice Keyboard</string>
+    <string name="ime_subtype_label">Voice Dictation</string>
+</resources>

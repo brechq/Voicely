@@ -1,9 +1,9 @@
 # Voicely — Design System (`DESIGN.md`)
 
-> On-device, offline Whisper voice-to-text & voice keyboard Android application inspired by `23rd/Scrib`.
+> On-device, offline Whisper voice-to-text Android application inspired by `23rd/Scrib`.
 
 ## 1. Visual Theme & Atmosphere
-Tactile Swiss-editorial voice utility: warm stone paper surfaces, crisp hairline borders, obsidian hardware-inspired accents for the Voice Keyboard (IME) and launcher icon, and Signal Red reserved exclusively for live recording state and active navigation focus. Clean status chrome with zero fake status badges, zero green dots, zero gradients, no neon glows, and no decorative emojis.
+Tactile Swiss-editorial voice utility: warm stone paper surfaces, crisp hairline borders, obsidian hardware-inspired accents for the launcher icon and primary CTAs, and Signal Red reserved exclusively for live recording state and active navigation focus. Clean status chrome with zero fake status badges, zero green dots, zero gradients, no neon glows, and no decorative emojis.
 
 ## 2. Color Palette & Roles
 
@@ -11,16 +11,14 @@ Tactile Swiss-editorial voice utility: warm stone paper surfaces, crisp hairline
 |---|---|---|
 | Draft Board Canvas | `#E7E5E4` | Design canvas / presentation backdrop |
 | Stone Canvas | `#F5F5F4` | Primary light app background |
-| Card Surface | `#FFFFFF` | Elevated cards, transcript sheet, bottom nav, composer |
+| Card Surface | `#FFFFFF` | Elevated cards, transcript sheet, bottom nav |
 | Tonal Surface | `#EFECE9` | Metric/tier chips, phone spec strip, subtle pill buttons |
-| Obsidian Ink / IME | `#141211` | Master app icon, Voice Keyboard (IME), primary CTAs, selected options |
-| Dark Key Surface | `#292524` | IME utility chips, `123`, `Space`, `Delete`, punctuation keys |
+| Obsidian Ink | `#141211` | Master app icon, primary CTAs, selected options |
 | Primary Ink (Light) | `#0C0A09` | Headings, transcript body, active card borders |
 | Muted Stone (Light) | `#57534E` | Secondary metadata, timestamps, inactive tabs |
 | Primary Ink (Dark) | `#FAFAF9` | Primary text & icon glyphs on dark surfaces |
-| Muted Stone (Dark) | `#A8A29E` | Secondary labels on dark IME chrome |
+| Muted Stone (Dark) | `#A8A29E` | Secondary labels on dark surfaces |
 | Signal Red | `#DC2626` | Recording CTA, live waveform bars, active nav indicator |
-| Signal Red Dark Tint | `#F87171` | Listening status text on Obsidian IME (`#141211`) |
 | Hairline (Light) | `#0C0A091A` | 1px inside card borders & dividers |
 | Hairline (Dark) | `#FFFFFF1A` | Subtle hardware ring & dividers on dark surfaces |
 
@@ -28,7 +26,7 @@ Tactile Swiss-editorial voice utility: warm stone paper surfaces, crisp hairline
 Strictly **2 families** and **5 sizes**, max weight **600**, zero italics.
 
 - **UI & Display**: `Inter` (`400`, `500`, `600`)
-- **Technical Metadata / Timestamps / Tiers**: `Cascadia Mono` (`400`, `500`)
+- **Technical Metadata / Timestamps / Tiers**: `Cascadia Mono` (`400`, `600`)
 
 | Role | Family | Size | Weight | Line Height |
 |---|---|---|---|---|
@@ -44,9 +42,8 @@ Strictly **2 families** and **5 sizes**, max weight **600**, zero italics.
 - **Content Cards**: `#FFFFFF`, `1px` inside `#0C0A091A` border, `cornerRadius: 16–20px`, `12–20px` padding. Selected/installed tier card uses `#0C0A09` `1px` stroke.
 - **Tier Badges (`LIGHT`, `BALANCED`, `HEAVY`)**: Compact monospace tags (`cornerRadius: 4px`, `padding: [4, 8, 4, 8]`). Selected tier uses `#141211` / `#FAFAF9`; others use `#EFECE9` / `#57534E`.
 - **Language Search & Picker**: `44px` search input (`Search 99 languages`), selectable `Multilingual (Auto)` obsidian card with checkmark, and pill-shaped quick language chips (`English`, `Bahasa Melayu`, `Indonesian`, `Japanese`, `Mandarin`, `Spanish`, `Arabic`, `Korean`, `+91 more`).
-- **Primary Record / Mic Orb**: Circular pill (`10000px` radius), `#DC2626` fill (`72×72px` in-app, `64×64px` in IME).
-- **Voice Keyboard (IME) Keys**: `48px` minimum height, `8px` gap, `#292524` surface (`#FAFAF9` for `Done`), `cornerRadius: 12px`, clean model chip (`Whisper Small`) without status dots.
-- **Material 3 Bottom Navigation Bar**: `80px` height, `#FFFFFF`, `1px` top hairline, **4 equal tabs** (`Record`, `Notes`, `Models`, `About`) with `56×28px` active pill indicator (`#FEE2E2` fill, `#DC2626` icon & label) + `108×4px` Android gesture handle. No `Rules` tab.
+- **Primary Record / Mic Orb**: Circular pill (`10000px` radius), `#DC2626` fill (`72×72px`).
+- **Material 3 Bottom Navigation Bar**: `80px` height, `#FFFFFF`, `1px` top hairline, **4 equal tabs** (`Record`, `Notes`, `Models`, `About`) with `56×28px` active pill indicator (`#FEE2E2` fill, `#DC2626` icon & label) + `108×4px` Android gesture handle.
 
 ## 5. Layout Principles
 - **Spacing Grid**: Strict `4px` base (`4 / 8 / 12 / 16 / 20 / 24px`).
@@ -67,20 +64,17 @@ Flat hairline hierarchy across all UI surfaces. Elevation shadows appear **only*
 - **Don't** use emojis as UI icons; use clean stroke vector icons (`1.75–2px` rounded caps).
 - **Don't** use hype copy ("AI-powered"), exclamation marks, or trailing periods on short UI labels.
 
-## 8. App Screens (Page 1 — `App Interface`)
-1. **01 / Live Dictation** — Clean `Voicely` top bar, live transcript card with partial preview + `Copy` / `Save Note` / `Clear`, 28-bar waveform card, tactile recording dock (`Import Audio`, `Stop`, `EN`), 3-tab bottom nav (`Record`, `Notes`, `Models`).
-2. **02 / Voice Keyboard (IME)** — Host chat thread with live dictated composer above docked obsidian keyboard (`Whisper Small` chip without dot, punctuation keys, waveform & mic orb, `123`, `Space`, `Delete`, `Done`, `Switch Keyboard`).
-3. **03 / Model Setup (Specs & Language)** — `Device Benchmark` (`8 GB` RAM, `8 Cores` CPU, `High` speed, `Re-scan`, plain-English benchmark explanation), `Spoken Language` picker (`Search 99 languages`, selected `Multilingual (Auto)`, quick language chips + `+91 more`, and `Not sure which to choose?` helper card), and `View 3 Matched Models` CTA.
-4. **04 / Local Models (Tiers & Variations)** — Measured phone spec strip (`Edit`) + language filter pill, `New here? How models work` plain-English guide card, 3 matched tier cards (`LIGHT` Whisper Base — fastest replies / older phones, `BALANCED` Whisper Small — recommended, `HEAVY` Large v3 Turbo — most accurate), and `MORE VARIATIONS` catalog (`Whisper Tiny`, `Whisper Medium`, `SenseVoice Small`, `Parakeet TDT 0.6B`).
-5. **05 / Developer & Support** — Developer profile card (`brechq` / `@brechq · Android Developer`, circular cat avatar `dev-pfp.jpg`), `Support on SociaBuzz` donation CTA (clickable prototype link to `https://sociabuzz.com/brechq/tribe`), and `Open Source` card with GitHub Octocat button labeled `GitHub · Coming soon`.
+## 8. App Screens
+1. **01 / Live Dictation** — Clean `Voicely` top bar, live transcript card with partial preview + `Copy` / `Save Note` / `Clear`, 28-bar waveform card, tactile recording dock (`Import Audio`, `Stop`, `EN`), 4-tab bottom nav (`Record`, `Notes`, `Models`, `About`).
+2. **02 / Model Setup (Specs & Language)** — `Device Benchmark` (`8 GB` RAM, `8 Cores` CPU, `High` speed, `Re-scan`, plain-English benchmark explanation), `Spoken Language` picker (`Search 99 languages`, selected `Multilingual (Auto)`, quick language chips + `+91 more`, and `Not sure which to choose?` helper card), and `View 3 Matched Models` CTA.
+3. **03 / Local Models (Tiers & Variations)** — Measured phone spec strip (`Edit`) + language filter pill, `New here? How models work` plain-English guide card, 3 matched tier cards (`LIGHT` Whisper Base, `BALANCED` Whisper Small, `HEAVY` Large v3 Turbo), and `MORE VARIATIONS` catalog (`Whisper Tiny`, `Whisper Medium`, `SenseVoice Small`, `Parakeet TDT 0.6B`).
+4. **04 / Developer & Support** — Developer profile card (`brechq` / `@brechq · Android Developer`, circular cat avatar `dev-pfp.jpg`), `Support on SociaBuzz` donation CTA (`https://sociabuzz.com/brechq/tribe`), and `Open Source` card with GitHub Octocat button (`https://github.com/brechq/Voicely`).
 
-## 9. App Icon & Brand Mark Guide (Page 2 — `App Icon & Tokens`)
+## 9. App Icon & Brand Mark Guide
 **Acoustic V Monogram** (`App Icon - Master 512`):
 - `512 × 512px`, `cornerRadius: 112px`, Obsidian `#141211` background with subtle `2px` `#FFFFFF1A` inner hardware ring (`472×472`, `r=96`).
 - 5 vertically aligned rounded waveform capsules (`w=36`, pill radius) forming an open V around a Signal Red (`#DC2626`) center apex bar and recording dot (`28×28px`).
-- Variants included: **Light Adaptive (`160px`)**, **Android Circle (`160px`)**, **Themed Monochrome (`160px`)**, density previews (`96/64/48px`), and **Wordmark Lockup**.
 
 ## Quick Reference
 - **FigCraft File**: `voicely-app-design.figcraft`
-- **Exported Assets**: `voicely-assets/voicely-icon-512.png`, `voicely-assets/voicely-icon.svg`, `voicely-assets/voicely-interface-overview.png`, `voicely-assets/dev-pfp.jpg`
-- **Audit Result**: `100.0 / 100` (`0` high, `0` medium, `1` intentional low border-opacity finding on the active `BALANCED` card outline across `524` nodes)
+- **Exported Assets**: `assets/icons/voicely-icon-512.png`, `assets/icons/voicely-icon.svg`, `design/references/voicely-interface-overview.png`, `assets/images/dev-pfp.jpg`

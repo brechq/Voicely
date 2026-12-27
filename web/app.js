@@ -104,20 +104,14 @@
   const SAMPLES = {
     en: "Ship the quantized Whisper small build before Friday. Measure device memory on first launch so light, balanced, and heavy models match the phone automatically.",
     auto: "Ship the quantized Whisper small build before Friday. Verify multilingual auto detection across English and Bahasa Melayu notes.",
-    ms: "Uji papan kekunci suara luar talian pada peranti Android sebelum hari Jumaat dan semak penggunaan memori model.",
+    ms: "Uji transkripsi suara luar talian pada peranti Android sebelum hari Jumaat dan semak penggunaan memori model.",
     id: "Pastikan model Whisper berjalan lancar tanpa koneksi internet dan simpan transkrip ke dalam catatan lokal.",
-    ja: "金曜日の前にローカル音声認識モデルのメモリ使用量を確認して、キーボード入力をテストします。",
-    es: "Verifica el teclado de voz sin conexión antes del viernes y guarda las notas localmente en el dispositivo.",
-    zh: "请在周五前测试离线语音输入法并检查不同量化模型的内存占用。",
-    ar: "تحقق من أداء لوحة المفاتيح الصوتية دون اتصال بالإنترنت واحفظ الملاحظات محليًا على الجهاز.",
-    ko: "금요일 전까지 오프라인 음성 키보드 동작과 모델 메모리 사용량을 확인하세요."
+    ja: "金曜日の前にローカル音声認識モデルのメモリ使用量を確認して、文字起こしをテストします。",
+    es: "Verifica la transcripción sin conexión antes del viernes y guarda las notas localmente en el dispositivo.",
+    zh: "请在周五前测试离线语音转文字并检查不同量化模型的内存占用。",
+    ar: "تحقق من أداء تحويل الصوت إلى نص دون اتصال بالإنترنت واحفظ الملاحظات محليًا على الجهاز.",
+    ko: "금요일 전까지 오프라인 음성 인식 동작과 모델 메모리 사용량을 확인하세요."
   };
-
-  const IME_SAMPLES = [
-    "I can send the updated APK tonight.",
-    "Let's test the 123 keypad after lunch.",
-    "All transcription stayed on-device."
-  ];
 
   const MODELS = [
     { id: "base", tier: "LIGHT", name: "Whisper Base", shortName: "Base", sizeMb: 60, format: "GGML Q5_1", summary: "60 MB · Fastest replies · Best for older phones", available: true, group: "tier", state: "idle", progress: 0 },
@@ -136,10 +130,7 @@
     committed: "",
     partial: "",
     isRecording: false,
-    isImeRecording: false,
     recSeconds: 0,
-    imeSeconds: 0,
-    imeSampleIdx: 0,
     ramGb: 8,
     cpuCores: 8,
     speed: "High",
@@ -148,7 +139,7 @@
       {
         id: 1,
         title: "Release checklist",
-        content: "Ship the quantized Whisper small build before Friday. Verify 123 numeric dictation inside messaging apps.",
+        content: "Ship the quantized Whisper small build before Friday. Verify model memory usage on launch.",
         lang: "EN",
         model: "Whisper Small",
         time: "27 Dec · 18:40"
@@ -159,12 +150,10 @@
 
   let recTimer = null;
   let recStreamTimer = null;
-  let imeTimer = null;
-  let imeStreamTimer = null;
   let waveFrameTimer = null;
   let toastTimer = null;
-  let downloadTimers = new Map();
-  let liveAudio = { stream: null, ctx: null, analyser: null, data: null, speech: null };
+  const downloadTimers = new Map();
+  const liveAudio = { stream: null, ctx: null, analyser: null, data: null, speech: null };
 
   const $ = (id) => document.getElementById(id);
 
@@ -227,7 +216,7 @@
   function ensureWaveLoop() {
     if (waveFrameTimer) return;
     waveFrameTimer = setInterval(() => {
-      if (!state.isRecording && !state.isImeRecording) {
+      if (!state.isRecording) {
         clearInterval(waveFrameTimer);
         waveFrameTimer = null;
         return;
@@ -242,8 +231,7 @@
         }
         level = Math.min(1, Math.sqrt(sum / liveAudio.data.length) * 4.5);
       }
-      if (state.isRecording) updateWaveformBars("recordWaveform", true, level);
-      if (state.isImeRecording) updateWaveformBars("imeWaveform", true, level);
+      updateWaveformBars("recordWaveform", true, level);
     }, 115);
   }
 
@@ -310,13 +298,8 @@
     liveAudio.data = null;
   }
 
-  function stopAllRecording() {
-    if (state.isRecording) toggleRecording(true);
-    if (state.isImeRecording) toggleImeRecording(true);
-  }
-
   function switchScreen(name) {
-    if (name !== state.screen) stopAllRecording();
+    if (name !== state.screen && state.isRecording) toggleRecording(true);
     state.screen = name;
 
     document.querySelectorAll(".phone-screen").forEach((s) => {
@@ -324,7 +307,6 @@
     });
 
     const activeTab = name === "setup" ? "models" : name;
-    $("phoneBottomNav").style.display = name === "ime" ? "none" : "grid";
     document.querySelectorAll(".phone-nav-btn").forEach((b) => {
       b.classList.toggle("is-active", b.dataset.tab === activeTab);
     });
@@ -333,7 +315,6 @@
       p.setAttribute("aria-pressed", p.dataset.openScreen === name ? "true" : "false");
     });
 
-    $("phoneStatusBar").classList.toggle("is-white", name === "ime");
     renderSyncedMeta();
   }
 
@@ -341,9 +322,7 @@
     const info = langInfo(state.language);
     const model = activeModel();
     $("langQuickBtn").textContent = info.short;
-    $("imeLocaleLabel").textContent = info.short;
     $("recordLangEngine").textContent = model ? `${info.short} · On-device` : "No model";
-    $("imeModelChip").textContent = model ? model.name : "Select model";
     $("phoneActiveModelStatus").textContent = model ? model.shortName : "No model";
     $("modelsLangPill").textContent = state.language === "auto" ? "Multilingual" : info.name;
   }
@@ -374,8 +353,7 @@
       btn.innerHTML = '<span class="stop-glyph" aria-hidden="true"></span>';
       btn.setAttribute("aria-label", "Stop recording");
     } else {
-      const sz = btn.classList.contains("record-orb--ime") ? 24 : 28;
-      btn.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/></svg>`;
+      btn.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/></svg>';
       btn.setAttribute("aria-label", "Start recording");
     }
   }
@@ -409,7 +387,7 @@
     state.partial = "";
     setOrbIcon($("recordOrbBtn"), true);
     $("recordStatus").classList.add("is-rec");
-    $("recordStatus").innerHTML = `<span class="rec-dot"></span>REC 00:00`;
+    $("recordStatus").innerHTML = '<span class="rec-dot"></span>REC 00:00';
     ensureWaveLoop();
 
     recTimer = setInterval(() => {
@@ -437,92 +415,6 @@
         }
       }, 340);
     }
-  }
-
-  async function toggleImeRecording(forceStop = false) {
-    if (state.isImeRecording || forceStop) {
-      if (!state.isImeRecording) return;
-      state.isImeRecording = false;
-      clearInterval(imeTimer);
-      clearInterval(imeStreamTimer);
-      stopLiveMic();
-      updateWaveformBars("imeWaveform", false);
-      setOrbIcon($("imeOrbBtn"), false);
-      $("imeStatus").classList.remove("is-rec");
-      $("imeStatus").textContent = "TAP TO SPEAK";
-      return;
-    }
-
-    if (!activeModel()) {
-      showToast("Download a model in Local Models first.");
-      return;
-    }
-
-    state.isImeRecording = true;
-    state.imeSeconds = 0;
-    setOrbIcon($("imeOrbBtn"), true);
-    $("imeStatus").classList.add("is-rec");
-    $("imeStatus").textContent = "LISTENING · 00:00";
-    ensureWaveLoop();
-
-    imeTimer = setInterval(() => {
-      state.imeSeconds++;
-      $("imeStatus").textContent = `LISTENING · ${formatTimer(state.imeSeconds)}`;
-    }, 1000);
-
-    const usingLive = await startLiveMicIfRequested((fin, interim) => {
-      const inp = $("composerInput");
-      if (fin) inp.value = `${inp.value} ${fin}`.trim();
-      else if (interim) inp.placeholder = interim;
-    });
-
-    if (!usingLive) {
-      const phrase = IME_SAMPLES[state.imeSampleIdx % IME_SAMPLES.length];
-      state.imeSampleIdx++;
-      const words = phrase.split(" ");
-      let idx = 0;
-      const inp = $("composerInput");
-      const base = inp.value.trim();
-      imeStreamTimer = setInterval(() => {
-        if (!state.isImeRecording) return;
-        idx++;
-        inp.value = `${base} ${words.slice(0, idx).join(" ")}`.trim();
-        if (idx >= words.length) {
-          toggleImeRecording(true);
-        }
-      }, 280);
-    }
-  }
-
-  function sendComposerMessage() {
-    const inp = $("composerInput");
-    const text = inp.value.trim();
-    if (!text) return;
-    const bubble = document.createElement("div");
-    bubble.className = "bubble bubble--out";
-    bubble.textContent = text;
-    $("chatThread").appendChild(bubble);
-    $("chatThread").scrollTop = $("chatThread").scrollHeight;
-    inp.value = "";
-    inp.placeholder = "Dictate or tap Done…";
-  }
-
-  function renderNumericKeypad() {
-    const r1 = ["1","2","3","4","5","6","7","8","9","0"];
-    const r2 = ["@","#","$","%","&","-","+","(",")"];
-    const r3 = [",",".","?","!","'",'"',":",";"];
-    [["numRow1", r1], ["numRow2", r2], ["numRow3", r3]].forEach(([id, keys]) => {
-      const row = $(id);
-      row.innerHTML = "";
-      keys.forEach((k) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ime-key ime-key--sm";
-        b.textContent = k;
-        b.dataset.insert = k;
-        row.appendChild(b);
-      });
-    });
   }
 
   function openModal(title, bodyEl) {
@@ -870,12 +762,10 @@
   });
 
   $("recordOrbBtn").addEventListener("click", () => toggleRecording(false));
-  $("imeOrbBtn").addEventListener("click", () => toggleImeRecording(false));
   $("langQuickBtn").addEventListener("click", openLanguageModal);
   $("modelsLangPill").addEventListener("click", () => switchScreen("setup"));
   $("modelsEditBtn").addEventListener("click", () => switchScreen("setup"));
   $("viewMatchedBtn").addEventListener("click", () => switchScreen("models"));
-  $("imeModelChip").addEventListener("click", () => switchScreen("models"));
   $("phoneModalClose").addEventListener("click", closeModal);
   $("phoneModalBackdrop").addEventListener("click", (e) => {
     if (e.target === $("phoneModalBackdrop")) closeModal();
@@ -923,47 +813,6 @@
     state.committed = `${state.committed} Imported voice memo transcribed offline using ${activeModel().name}.`.trim();
     renderTranscript();
   });
-
-  // IME keys
-  $("imePunctToggle").addEventListener("click", () => {
-    const strip = $("imePunctStrip");
-    const nextHidden = !strip.hidden;
-    strip.hidden = nextHidden;
-    $("imePunctToggle").classList.toggle("is-on", !nextHidden);
-  });
-
-  $("imeToNumericBtn").addEventListener("click", () => {
-    stopAllRecording();
-    $("imeVoiceArea").hidden = true;
-    $("imeNumericArea").hidden = false;
-  });
-
-  $("imeToVoiceBtn").addEventListener("click", () => {
-    $("imeNumericArea").hidden = true;
-    $("imeVoiceArea").hidden = false;
-  });
-
-  document.querySelector(".phone-ime").addEventListener("click", (e) => {
-    const key = e.target.closest("[data-insert]");
-    if (!key) return;
-    const inp = $("composerInput");
-    inp.value += key.dataset.insert;
-    inp.focus();
-  });
-
-  const delAction = () => {
-    const inp = $("composerInput");
-    inp.value = inp.value.slice(0, -1);
-  };
-  $("imeDeleteBtn").addEventListener("click", delAction);
-  $("imeDeleteBtnNum").addEventListener("click", delAction);
-  $("imeDoneBtn").addEventListener("click", sendComposerMessage);
-  $("imeDoneBtnNum").addEventListener("click", sendComposerMessage);
-  $("composerForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    sendComposerMessage();
-  });
-  $("switchKeyboardBtn").addEventListener("click", () => showToast("System keyboard picker opened."));
 
   // Setup Benchmark
   $("rescanBtn").addEventListener("click", () => {
@@ -1030,8 +879,6 @@
 
   // Initialize
   buildWaveform("recordWaveform", 28);
-  buildWaveform("imeWaveform", 22);
-  renderNumericKeypad();
   renderSyncedMeta();
   renderTranscript();
   renderSetup();

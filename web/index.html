@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Voicely — Offline Voice-to-Text &amp; Voice Keyboard for Android</title>
-  <meta name="description" content="On-device offline Whisper voice-to-text and Obsidian system voice keyboard for Android 8.0+. Open source under Apache-2.0." />
+  <title>Voicely — Offline Voice-to-Text for Android</title>
+  <meta name="description" content="On-device offline Whisper voice-to-text for Android 8.0+. Open source under Apache-2.0." />
   <meta name="theme-color" content="#141211" />
   <meta property="og:title" content="Voicely — Offline Voice-to-Text for Android" />
   <meta property="og:description" content="Try the interactive app demo and download Voicely v1.0.1 on GitHub." />
@@ -45,7 +45,7 @@
           </div>
           <h1>Offline voice-to-text for Android</h1>
           <p class="hero__sub">
-            Voicely runs quantized Whisper models directly on your phone and ships with an Obsidian system voice keyboard. No account, no cloud transcription, and no telemetry.
+            Voicely runs quantized Whisper models directly on your phone for live dictation, audio file import, and local note storage. No account, no cloud transcription, and no telemetry.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="https://github.com/brechq/Voicely" target="_blank" rel="noopener">
@@ -78,7 +78,6 @@
         <div id="demo" class="demo-column">
           <div class="demo-controls" role="group" aria-label="Jump to demo screen">
             <button class="demo-pill" type="button" data-open-screen="record" aria-pressed="true">Live Dictation</button>
-            <button class="demo-pill" type="button" data-open-screen="ime" aria-pressed="false">Voice Keyboard</button>
             <button class="demo-pill" type="button" data-open-screen="setup" aria-pressed="false">Model Setup</button>
             <button class="demo-pill" type="button" data-open-screen="models" aria-pressed="false">Local Models</button>
             <button class="demo-pill" type="button" data-open-screen="notes" aria-pressed="false">Notes</button>
@@ -148,107 +147,12 @@
                       <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
                     </svg>
                   </button>
-                  <button class="dock-circle" type="button" id="langQuickBtn" aria-label="Select dictation language">EN</button>
+                  <button class="dock-circle" type="button" id="langQuickBtn" aria-label="Select dictation language">AUTO</button>
                 </div>
               </div>
             </div>
 
-            <!-- Screen 2: Voice Keyboard (IME) -->
-            <div class="phone-screen" data-screen="ime">
-              <div class="chat-header">
-                <span class="chat-avatar" aria-hidden="true">N</span>
-                <div>
-                  <div class="chat-title">Nadia · Engineering</div>
-                  <div class="chat-sub">Direct message</div>
-                </div>
-              </div>
-
-              <div class="chat-thread" id="chatThread">
-                <div class="bubble bubble--in">So at what time will you show up at tomorrow grand opening?</div>
-                <div class="bubble bubble--out">About that, I think I can't because I have a release to ship.</div>
-              </div>
-
-              <form class="composer" id="composerForm">
-                <input id="composerInput" type="text" placeholder="Dictate or tap Done…" value="Fine then." aria-label="Message composer" />
-                <button class="composer-send" type="submit" aria-label="Send message">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M3 20v-6l9-2-9-2V4l19 8-19 8Z" />
-                  </svg>
-                </button>
-              </form>
-
-              <div class="phone-ime">
-                <div class="ime-top">
-                  <button class="ime-chip" type="button" id="imeModelChip">Whisper Small</button>
-                  <button class="ime-chip mono" type="button" id="imePunctToggle">.,?!</button>
-                </div>
-
-                <div class="ime-punct-row" id="imePunctStrip" hidden>
-                  <button class="ime-key ime-key--sm" type="button" data-insert=",">,</button>
-                  <button class="ime-key ime-key--sm" type="button" data-insert=".">.</button>
-                  <button class="ime-key ime-key--sm" type="button" data-insert="?">?</button>
-                  <button class="ime-key ime-key--sm" type="button" data-insert="!">!</button>
-                  <button class="ime-key ime-key--sm" type="button" data-insert="'">'</button>
-                  <button class="ime-key ime-key--sm" type="button" data-insert='"'>"</button>
-                  <button class="ime-key ime-key--sm" type="button" data-insert="-">-</button>
-                  <button class="ime-key ime-key--sm" type="button" data-insert=":">:</button>
-                </div>
-
-                <div id="imeVoiceArea">
-                  <div class="ime-center">
-                    <span class="ime-status" id="imeStatus">TAP TO SPEAK</span>
-                    <div class="ime-wave-wrap">
-                      <div class="waveform is-dark" id="imeWaveform" aria-label="Voice keyboard waveform"></div>
-                    </div>
-                    <button class="record-orb record-orb--ime" type="button" id="imeOrbBtn" aria-label="Start voice keyboard dictation">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="9" y="3" width="6" height="12" rx="3" />
-                        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="ime-controls" style="margin-top:8px;">
-                    <button class="ime-key ime-key--fixed" type="button" id="imeToNumericBtn">123</button>
-                    <button class="ime-key ime-key--wide" type="button" data-insert=" ">Space</button>
-                    <button class="ime-key ime-key--fixed" type="button" id="imeDeleteBtn" aria-label="Delete">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 6H9.5l-6 6 6 6H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm-8.5 3.5 5 5m0-5-5 5" />
-                      </svg>
-                    </button>
-                    <button class="ime-key ime-key--done" type="button" id="imeDoneBtn">Done</button>
-                  </div>
-                </div>
-
-                <div class="ime-numeric" id="imeNumericArea" hidden>
-                  <div class="ime-num-row" style="grid-template-columns:repeat(10,1fr);" id="numRow1"></div>
-                  <div class="ime-num-row" style="grid-template-columns:repeat(9,1fr);" id="numRow2"></div>
-                  <div class="ime-num-row" style="grid-template-columns:repeat(8,1fr);" id="numRow3"></div>
-                  <div class="ime-controls">
-                    <button class="ime-key ime-key--mic" type="button" id="imeToVoiceBtn" aria-label="Back to voice keyboard">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="9" y="3" width="6" height="12" rx="3" />
-                        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
-                      </svg>
-                    </button>
-                    <button class="ime-key ime-key--wide" type="button" data-insert=" ">Space</button>
-                    <button class="ime-key ime-key--fixed" type="button" id="imeDeleteBtnNum" aria-label="Delete">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 6H9.5l-6 6 6 6H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm-8.5 3.5 5 5m0-5-5 5" />
-                      </svg>
-                    </button>
-                    <button class="ime-key ime-key--done" type="button" id="imeDoneBtnNum">Done</button>
-                  </div>
-                </div>
-
-                <div class="ime-footer">
-                  <button type="button" id="switchKeyboardBtn">Switch Keyboard</button>
-                  <span class="ime-handle" aria-hidden="true"></span>
-                  <span class="mono" id="imeLocaleLabel">EN</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Screen 3: Model Setup -->
+            <!-- Screen 2: Model Setup -->
             <div class="phone-screen" data-screen="setup">
               <div class="phone-body" style="padding-top:8px;">
                 <div>
@@ -305,7 +209,7 @@
               </div>
             </div>
 
-            <!-- Screen 4: Local Models -->
+            <!-- Screen 3: Local Models -->
             <div class="phone-screen" data-screen="models">
               <div class="phone-body" style="padding-top:8px;">
                 <div class="p-row-between">
@@ -333,7 +237,7 @@
               </div>
             </div>
 
-            <!-- Screen 5: Notes -->
+            <!-- Screen 4: Notes -->
             <div class="phone-screen" data-screen="notes">
               <div class="phone-body" style="padding-top:8px;">
                 <h2 class="p-title">Notes</h2>
@@ -342,7 +246,7 @@
               </div>
             </div>
 
-            <!-- Screen 6: About / Developer -->
+            <!-- Screen 5: About / Developer -->
             <div class="phone-screen" data-screen="about">
               <div class="phone-body" style="padding-top:8px;">
                 <h2 class="p-title">Developer</h2>
@@ -432,20 +336,20 @@
       <div class="wrap">
         <div class="section__head">
           <p class="section__eyebrow">Capabilities</p>
-          <h2 class="section__title">Dictation and keyboard in one APK</h2>
-          <p class="section__lead">Built in Kotlin, Jetpack Compose, Room, and DataStore with a prebuilt whisper.cpp native runtime for arm64-v8a Android phones.</p>
+          <h2 class="section__title">Built for private on-device dictation</h2>
+          <p class="section__lead">Written in Kotlin, Jetpack Compose, Room, and DataStore with a prebuilt whisper.cpp native runtime for arm64-v8a Android phones.</p>
         </div>
 
         <div class="features-grid">
           <article class="feature-card">
             <div class="feature-card__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="6" width="20" height="12" rx="2" />
-                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
               </svg>
             </div>
-            <h3>System Voice Keyboard</h3>
-            <p>Implements Android InputMethodService with an Obsidian layout, punctuation strip, 123 numeric keypad, and automatic pause inside password fields.</p>
+            <h3>Device Benchmark &amp; 99 Languages</h3>
+            <p>Measures RAM, CPU cores, and bounded FP32 speed to recommend compatible tiers. Search all 99 Whisper languages or keep Multilingual Auto enabled.</p>
           </article>
 
           <article class="feature-card">
@@ -565,7 +469,7 @@
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-                <span>Dictation pauses automatically on password and PIN inputs</span>
+                <span>App-private storage for downloaded Whisper weights</span>
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
@@ -582,11 +486,11 @@
       <div class="wrap">
         <div class="section__head">
           <p class="section__eyebrow">Interface Overview</p>
-          <h2 class="section__title">Five core screens in one stone and obsidian system</h2>
+          <h2 class="section__title">Four core screens in one stone and obsidian system</h2>
           <p class="section__lead">Designed with Inter, Cascadia Mono, flat 1px borders, and Signal Red scoped to active recording and navigation.</p>
         </div>
         <div class="overview-frame">
-          <img src="./assets/voicely-interface-overview.png" alt="Voicely overview showing Live Dictation, Voice Keyboard IME, Model Setup, Local Models, and Developer screens" />
+          <img src="./assets/voicely-interface-overview.png" alt="Voicely overview showing Live Dictation, Model Setup, Local Models, and Developer screens" />
         </div>
       </div>
     </section>

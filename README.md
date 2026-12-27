@@ -4,7 +4,7 @@
 
 <h1>Voicely</h1>
 
-<p><strong>On-device offline voice-to-text for Android.</strong></p>
+<p><strong>On-device offline voice-to-text for Android powered by whisper.cpp.</strong></p>
 
 <p>
   <a href="https://voicely-six.vercel.app">
@@ -31,7 +31,6 @@
   <a href="#interface">Interface</a> &nbsp;·&nbsp;
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#models">Models</a> &nbsp;·&nbsp;
-  <a href="#voice-keyboard">Voice Keyboard</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#install--build">Build</a> &nbsp;·&nbsp;
   <a href="#developer">Developer</a>
@@ -44,7 +43,7 @@
 ## Interface
 
 <div align="center">
-  <img src="design/references/voicely-interface-overview.png" alt="Voicely Interface Overview — Live Dictation, Voice Keyboard IME, Model Setup, Local Models, and Developer screens" width="100%" />
+  <img src="design/references/voicely-interface-overview.png" alt="Voicely Interface Overview — Live Dictation, Model Setup, Local Models, and Developer screens" width="100%" />
 </div>
 
 <br />
@@ -52,10 +51,9 @@
 | Screen | Role | Highlights |
 | :--- | :--- | :--- |
 | **01 · Live Dictation** | Primary recording surface | Live transcript card with partial preview, 28-bar waveform, timer, `Copy`, `Save Note`, `Clear`, audio import, and language selector |
-| **02 · Voice Keyboard (IME)** | Android system keyboard | Obsidian `#141211` panel, model badge, collapsible `.,?!` strip, 22-bar waveform, Signal Red mic orb, `123` keypad, `Space`, `Delete`, `Done`, `Switch Keyboard` |
-| **03 · Model Setup** | Hardware & language setup | Real RAM/CPU detection, bounded compute benchmark, `Re-scan`, `Multilingual (Auto)`, searchable 99-language picker, and quick chips |
-| **04 · Local Models** | On-device model manager | Recommended tiers (`LIGHT`, `BALANCED`, `HEAVY`), extra catalog variations, streaming download progress, cancellation, selection, and removal |
-| **05 · Developer & Support** | About & open source | `brechq` profile, **Support on SociaBuzz** action, and **View on GitHub** (`Apache-2.0`) |
+| **02 · Model Setup** | Hardware & language setup | Real RAM/CPU detection, bounded compute benchmark, `Re-scan`, `Multilingual (Auto)`, searchable 99-language picker, and quick chips |
+| **03 · Local Models** | On-device model manager | Recommended tiers (`LIGHT`, `BALANCED`, `HEAVY`), extra catalog variations, streaming download progress, cancellation, selection, and removal |
+| **04 · Developer & Support** | About & open source | `brechq` profile, **Support on SociaBuzz** action, and **View on GitHub** (`Apache-2.0`) |
 
 ---
 
@@ -74,8 +72,8 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>System Voice Keyboard</strong><br />
-      Built with <code>InputMethodService</code> + Jetpack Compose. Inserts partial composing text and finalized transcripts into any focused input field. Pauses automatically on password/PIN fields.
+      <strong>Device Benchmark &amp; 99 Languages</strong><br />
+      Profiles RAM, CPU cores, and ABI with a bounded FP32 matrix benchmark. Supports <code>Multilingual (Auto)</code> and searchable selection across all 99 Whisper languages.
     </td>
     <td width="50%" valign="top">
       <strong>Local Notes Manager</strong><br />
@@ -84,8 +82,8 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>Device Benchmark &amp; 99 Languages</strong><br />
-      Profiles RAM, CPU cores, and ABI with a bounded FP32 matrix benchmark. Supports <code>Multilingual (Auto)</code> and searchable selection across all 99 Whisper languages.
+      <strong>App-Private Model Storage</strong><br />
+      Downloads quantized GGML Whisper weights only on user action into <code>filesDir/models/</code> with streaming progress, cancellation, space check, and removal confirmation.
     </td>
     <td width="50%" valign="top">
       <strong>Offline &amp; Private by Design</strong><br />
@@ -114,21 +112,11 @@ Models are **not** bundled inside the APK. When you tap **Download** or **Get** 
 
 ---
 
-## Voice Keyboard
-
-1. Install **Voicely** and download at least one Whisper model from the **Models** tab.
-2. Open the **Record** tab once and grant **Microphone** permission.
-3. Navigate to **Settings → System → Keyboard → On-screen keyboard** (labels vary by OEM) and enable **Voicely Voice Keyboard**.
-4. Focus any text input field, open the system keyboard switcher, and choose **Voicely Voice Keyboard**.
-5. Tap the Signal Red mic orb to dictate. Toggle **`.,?!`** for punctuation, **`123`** for numbers/symbols, hold **Delete** to repeat, tap **Done** to trigger the editor action, or tap **Switch Keyboard** to return to another IME.
-
----
-
 ## Architecture
 
 ```mermaid
 graph TD
-    App[":app · Screens, Navigation, ViewModels, IME Service"]
+    App[":app · Screens, Navigation, ViewModels"]
     Design[":core:design · Tokens, Bundled Fonts, Icons, Components"]
     Data[":core:data · Room Notes DB & Preferences DataStore"]
     Audio[":core:audio · AudioRecord, RMS, WAV Writer, MediaCodec Import"]
@@ -146,7 +134,7 @@ graph TD
 
 | Module | Purpose |
 | :--- | :--- |
-| `:app` | `MainActivity`, 4-tab `NavHost` (`Record`, `Notes`, `Models`, `About`), `ModelSetup`, `VoicelyInputMethodService`, adaptive launcher icons |
+| `:app` | `MainActivity`, 4-tab `NavHost` (`Record`, `Notes`, `Models`, `About`), `ModelSetup`, adaptive launcher icons |
 | `:core:design` | Colors, bundled `Inter` & `Cascadia Mono` TTFs, 5-size typography, spacing/radius tokens, stroke `ImageVector` icons, reusable UI components |
 | `:core:data` | Room database (`NoteEntity`, `NoteDao`, `NotesRepository`) and Preferences DataStore (`PreferencesRepository`) |
 | `:core:audio` | `MicrophoneRecorder`, `WaveformAnalyzer`, `WavFileWriter`, and offline `AudioFileImporter` |
@@ -164,7 +152,7 @@ Tactile Swiss-editorial voice utility — flat hairline borders, rounded cards, 
 | Stone Canvas | `#F5F5F4` | Primary light app background |
 | Card Surface | `#FFFFFF` | Cards, transcript sheet, bottom navigation |
 | Tonal Surface | `#EFECE9` | Chips, spec strip, subtle tonal actions |
-| Obsidian | `#141211` | Voice keyboard (IME), app icon, primary CTAs |
+| Obsidian | `#141211` | App icon and primary CTAs |
 | Primary Ink | `#0C0A09` | Headings, body text, selected card stroke |
 | Muted Stone | `#57534E` | Secondary metadata and inactive tabs |
 | Signal Red | `#DC2626` | Recording orb, active waveform, active tab indicator |
@@ -203,16 +191,16 @@ cd Voicely
 <details>
 <summary><strong>Verification Results &amp; Known Limitations</strong></summary>
 
-### Automated Verification (`v1.0.1`)
-- **Build**: `assembleDebug` — `BUILD SUCCESSFUL` (`18.00 MB`, includes `lib/arm64-v8a/libwhisper.so`, `libc++_shared.so`, and all 5 bundled `.ttf` fonts)
-- **Unit Tests**: **15 / 15 passed** across 8 suites (`WavFileWriterTest`, `WaveformAnalyzerTest`, `DeviceProfilerTest`, `ModelCatalogTest`, `WhisperLanguagesTest`, `LiveDictationCoordinatorTest`, `SensitiveFieldDetectorTest`, `NotesViewModelTest`)
+### Automated Verification
+- **Build**: `assembleDebug` — `BUILD SUCCESSFUL` (includes `lib/arm64-v8a/libwhisper.so`, `libc++_shared.so`, and all 5 bundled `.ttf` fonts)
+- **Unit Tests**: **13 / 13 passed** across 7 suites (`WavFileWriterTest`, `WaveformAnalyzerTest`, `DeviceProfilerTest`, `ModelCatalogTest`, `WhisperLanguagesTest`, `LiveDictationCoordinatorTest`, `NotesViewModelTest`)
 - **Android Lint**: **0 errors** across all 6 modules
 
 ### Known Limitations
 1. **`arm64-v8a` native runtime**: `dev.ffmpegkit-maintained:whisper-android:1.0.0` ships `libwhisper.so` for `arm64-v8a` only. Non-ARM64 devices and `x86_64` emulators gracefully display an unsupported-ABI notice rather than crashing.
 2. **ONNX catalog entries**: `SenseVoice Small` and `Parakeet TDT 0.6B` require a separate ONNX runtime (such as `sherpa-onnx`) and are clearly labeled *Unavailable*.
 3. **Partial transcript cadence**: Live partial text uses periodic speech-gated snapshots (~3s) followed by a full final pass on stop because `whisper-android:1.0.0` transcribes WAV files rather than exposing a per-token streaming callback.
-4. **Manual hardware testing**: Verify live microphone capture and third-party IME insertion on a physical `arm64-v8a` Android phone.
+4. **Manual hardware testing**: Verify live microphone capture on a physical `arm64-v8a` Android phone.
 
 </details>
 

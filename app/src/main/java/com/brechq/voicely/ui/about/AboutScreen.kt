@@ -43,6 +43,7 @@ import com.brechq.voicely.core.design.theme.VoicelyTheme
 import kotlinx.coroutines.launch
 
 private const val SOCIABUZZ_URL = "https://sociabuzz.com/brechq/tribe"
+private const val GITHUB_URL = "https://github.com/brechq/Voicely"
 
 @Composable
 fun AboutScreen(
@@ -169,7 +170,7 @@ fun AboutScreen(
                     color = VoicelyTheme.colors.tonalSurface,
                 ) {
                     Text(
-                        text = "Coming soon",
+                        text = "Apache-2.0",
                         style = VoicelyTheme.type.caption,
                         color = VoicelyTheme.colors.mutedStoneLight,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -178,14 +179,23 @@ fun AboutScreen(
             }
             Spacer(modifier = Modifier.height(VoicelyTheme.spacing.dp8))
             Text(
-                text = "Voicely will be open source soon so anyone can inspect the code and build from source.",
+                text = "Voicely is open source. Inspect the code, report issues, or build from source on GitHub.",
                 style = VoicelyTheme.type.label,
                 color = VoicelyTheme.colors.mutedStoneLight,
             )
             Spacer(modifier = Modifier.height(VoicelyTheme.spacing.dp16))
             Surface(
-                enabled = false,
-                onClick = {},
+                enabled = true,
+                onClick = {
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL))
+                    try {
+                        context.startActivity(intent)
+                    } catch (_: ActivityNotFoundException) {
+                        scope.launch {
+                            snackbarHostState.showSnackbar("No browser found to open GitHub.")
+                        }
+                    }
+                },
                 shape = RoundedCornerShape(VoicelyTheme.radius.r12),
                 color = VoicelyTheme.colors.tonalSurface,
                 border = BorderStroke(1.dp, VoicelyTheme.colors.hairlineLight),
@@ -201,13 +211,13 @@ fun AboutScreen(
                         Icon(
                             imageVector = VoicelyIcons.GitHub,
                             contentDescription = null,
-                            tint = VoicelyTheme.colors.mutedStoneLight,
+                            tint = VoicelyTheme.colors.primaryInkLight,
                             modifier = Modifier.size(16.dp),
                         )
                         Text(
-                            text = "GitHub · Coming soon",
+                            text = "View on GitHub",
                             style = VoicelyTheme.type.labelSemiBold,
-                            color = VoicelyTheme.colors.mutedStoneLight,
+                            color = VoicelyTheme.colors.primaryInkLight,
                         )
                     }
                 }

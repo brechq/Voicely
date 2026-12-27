@@ -2,6 +2,27 @@
 
 All notable changes to **Voicely** are documented in this file.
 
+## [v1.0.1] — 2026-12-27
+
+### Changed
+
+- **Open Source GitHub Link (`About` tab)**
+  - Enabled the **View on GitHub** button pointing to [`https://github.com/brechq/Voicely`](https://github.com/brechq/Voicely) with `ActivityNotFoundException` fallback snackbar handling
+  - Updated the Open Source card badge from *Coming soon* to **Apache-2.0** and refreshed the description copy
+- **Version Bump**
+  - Updated `versionName` to `1.0.1` and `versionCode` to `2`
+
+### Verification
+
+- `.\gradlew.bat assembleDebug testDebugUnitTest` succeeded (`15 / 15` unit tests passing)
+
+### Artifact Checksum (`Voicely-v1.0.1-debug.apk`)
+
+- **Size**: `18,000,941` bytes (`18.00 MB`)
+- **SHA-256**: `85D6B0E4CBAFD44EB09ECD210E24D7B6FD20992DC76D8ABF2D05FC7A9C5CCAEA`
+
+---
+
 ## [v1.0.0] — 2026-12-27
 
 Initial open-source release of **Voicely**, a native Android offline voice-to-text application with an integrated Obsidian system Voice Keyboard (`InputMethodService`), powered by on-device `whisper.cpp` GGML inference.

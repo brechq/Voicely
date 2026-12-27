@@ -7,14 +7,11 @@
 <p><strong>On-device offline voice-to-text for Android.</strong></p>
 
 <p>
-  <a href="https://voicely-six.vercel.app">
-    <img src="https://img.shields.io/badge/demo-live%20on%20Vercel-141211?style=flat-square&labelColor=57534E" alt="Live Demo on Vercel" />
-  </a>
   <a href="https://github.com/brechq/Voicely/releases/latest">
     <img src="https://img.shields.io/github/v/release/brechq/Voicely?style=flat-square&label=release&color=141211&labelColor=57534E" alt="Latest Release" />
   </a>
-  <a href="https://github.com/brechq/Voicely/releases/download/v1.0.1/Voicely-v1.0.1-debug.apk">
-    <img src="https://img.shields.io/badge/APK-v1.0.1%20%C2%B7%2018%20MB-DC2626?style=flat-square&labelColor=141211" alt="Download APK" />
+  <a href="https://github.com/brechq/Voicely/releases/download/v1.0.2/Voicely-v1.0.2-debug.apk">
+    <img src="https://img.shields.io/badge/APK-v1.0.2%20%C2%B7%2018%20MB-DC2626?style=flat-square&labelColor=141211" alt="Download APK" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-Apache--2.0-57534E?style=flat-square&labelColor=141211" alt="License Apache-2.0" />
@@ -27,7 +24,6 @@
 </p>
 
 <p>
-  <a href="https://voicely-six.vercel.app">Live Demo</a> &nbsp;·&nbsp;
   <a href="#interface">Interface</a> &nbsp;·&nbsp;
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#models">Models</a> &nbsp;·&nbsp;
@@ -166,7 +162,7 @@ Typography: bundled offline SIL OFL **Inter** (`400`, `500`, `600`) for UI and *
 ## Install & Build
 
 ### Download APK
-Grab the latest prebuilt APK from [**GitHub Releases (`v1.0.1`)**](https://github.com/brechq/Voicely/releases/latest) (requires an `arm64-v8a` Android 8.0+ device for native Whisper inference).
+Grab the latest prebuilt APK from [**GitHub Releases (`v1.0.2`)**](https://github.com/brechq/Voicely/releases/latest) (requires an `arm64-v8a` Android 8.0+ device for native Whisper inference).
 
 ### Build from Source
 **Prerequisites**: Android Studio (latest stable) or JDK 17–21 with Android SDK Platform 36 and Build-Tools 35/36. No NDK required.

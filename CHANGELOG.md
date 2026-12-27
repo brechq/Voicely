@@ -2,6 +2,29 @@
 
 All notable changes to **Voicely** are documented in this file.
 
+## [v1.0.2] — 2026-12-27
+
+### Changed
+
+- **Cleaner Dictation-Only Build**
+  - Removed unused system keyboard service code, manifest registration, XML configuration, strings, and references for a smaller, more focused offline voice-to-text app
+  - Updated the visual interface overview (`design/references/voicely-overview.png`) and `README.md` with the 4-screen layout and GitDiagram architecture badge
+- **Repository Cleanup**
+  - Removed the temporary web demo (`web/`), Vercel links, and repository homepage URL
+- **Version Bump**
+  - Updated `versionName` to `1.0.2` and `versionCode` to `3`
+
+### Verification
+
+- `.\gradlew.bat assembleDebug testDebugUnitTest lintDebug` succeeded (`13 / 13` unit tests passing, `0` lint errors)
+
+### Artifact Checksum (`Voicely-v1.0.2-debug.apk`)
+
+- **Size**: `17,950,038` bytes (`17.95 MB`)
+- **SHA-256**: `893BDF54AE7B39374599B615762591E50707FCB6D16C3FA32265AF5B3BD5FE2F`
+
+---
+
 ## [v1.0.1] — 2026-12-27
 
 ### Changed

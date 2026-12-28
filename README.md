@@ -110,25 +110,7 @@ Models are **not** bundled inside the APK. When you tap **Download** or **Get** 
 
 ## Architecture
 
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/brechq/voicely?utm_source=readme&utm_medium=badge)
-
-```mermaid
-graph TD
-    App[":app · Screens, Navigation, ViewModels"]
-    Design[":core:design · Tokens, Bundled Fonts, Icons, Components"]
-    Data[":core:data · Room Notes DB & Preferences DataStore"]
-    Audio[":core:audio · AudioRecord, RMS, WAV Writer, MediaCodec Import"]
-    Whisper[":core:whisper · WhisperAndroidEngine & LiveDictationCoordinator"]
-    Models[":core:models · Catalog, 99 Languages, Profiler, OkHttp Downloader"]
-
-    App --> Design
-    App --> Data
-    App --> Audio
-    App --> Whisper
-    App --> Models
-    Whisper --> Audio
-    Whisper --> Models
-```
+[![Architecture diagram of brechq/voicely](https://gitdiagram.com/brechq/voicely/diagram.png)](https://gitdiagram.com/brechq/voicely?utm_source=readme&utm_medium=picture)
 
 | Module | Purpose |
 | :--- | :--- |

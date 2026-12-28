@@ -2,25 +2,19 @@
 
 <img src="assets/icons/voicely-icon-512.png" alt="Voicely App Icon" width="112" />
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F7F7F7&width=435&lines=Voicely)](https://git.io/typing-svg)
+<p align="center">
+  <a href="https://git.io/typing-svg"><picture><source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=34&pause=1000&color=F7F7F7&center=true&vCenter=true&width=435&height=54&lines=Voicely" /><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=34&pause=1000&color=0C0A09&center=true&vCenter=true&width=435&height=54&lines=Voicely" alt="Voicely" /></picture></a>
+</p>
 
 <p><strong>On-device offline voice-to-text for Android.</strong></p>
 
-<p>
-  <a href="https://github.com/brechq/Voicely/releases/latest">
-    <img src="https://img.shields.io/github/v/release/brechq/Voicely?style=flat-square&label=release&color=141211&labelColor=57534E" alt="Latest Release" />
-  </a>
-  <a href="https://github.com/brechq/Voicely/releases/download/v1.0.2/Voicely-v1.0.2-debug.apk">
-    <img src="https://img.shields.io/badge/APK-v1.0.2%20%C2%B7%2018%20MB-DC2626?style=flat-square&labelColor=141211" alt="Download APK" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-Apache--2.0-57534E?style=flat-square&labelColor=141211" alt="License Apache-2.0" />
-  </a>
-  <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-57534E?style=flat-square&labelColor=141211" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/engine-whisper.cpp%20(arm64)-57534E?style=flat-square&labelColor=141211" alt="whisper.cpp arm64" />
-  <a href="https://sociabuzz.com/brechq/tribe">
-    <img src="https://img.shields.io/badge/support-SociaBuzz-141211?style=flat-square&labelColor=57534E" alt="Support on SociaBuzz" />
-  </a>
+<p align="center">
+  <a href="https://github.com/brechq/Voicely/releases/download/v1.0.2/Voicely-v1.0.2-debug.apk"><img src="https://img.shields.io/badge/APK-v1.0.2%20%C2%B7%2018%20MB-DC2626?style=for-the-badge&logo=android&logoColor=white&labelColor=292524" alt="Download APK" /></a>
+  <a href="https://github.com/brechq/Voicely/releases/latest"><img src="https://img.shields.io/github/v/release/brechq/Voicely?style=for-the-badge&logo=github&logoColor=white&label=release&color=44403C&labelColor=292524" alt="Latest Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/brechq/Voicely?style=for-the-badge&logo=apache&logoColor=white&color=44403C&labelColor=292524" alt="License Apache-2.0" /></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-44403C?style=for-the-badge&logo=android&logoColor=white&labelColor=292524" alt="Android 8.0+" />
+  <img src="https://img.shields.io/badge/engine-whisper.cpp%20(arm64)-44403C?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=292524" alt="whisper.cpp arm64" />
+  <a href="https://sociabuzz.com/brechq/tribe"><img src="https://img.shields.io/badge/support-SociaBuzz-44403C?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=292524" alt="Support on SociaBuzz" /></a>
 </p>
 
 <p>

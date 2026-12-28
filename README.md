@@ -2,7 +2,7 @@
 
 <img src="assets/icons/voicely-icon-512.png" alt="Voicely App Icon" width="112" />
 
-<h1>Voicely</h1>
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F7F7F7&width=435&lines=Voicely)](https://git.io/typing-svg)
 
 <p><strong>On-device offline voice-to-text for Android.</strong></p>
 
